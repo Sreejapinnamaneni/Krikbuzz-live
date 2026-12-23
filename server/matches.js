@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { db } from './db.js';
+import { requireAuth } from './middleware.js';
+import { predict, leaderboard } from './predictions.js';
 
 export const matches = Router();
 
@@ -13,3 +15,6 @@ matches.get('/:id/balls', async (req, res) => {
     [req.params.id, since]);
   res.json({ balls: r.rows.map(row => row.data) });
 });
+
+matches.post('/:id/predictions', requireAuth, predict);
+matches.get('/:id/leaderboard', leaderboard);

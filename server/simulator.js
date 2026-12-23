@@ -1,5 +1,6 @@
 import { db } from './db.js';
 import { hasFans } from './hub.js';
+import { scoreOver } from './predictions.js';
 
 let lastSeen = Date.now();
 export const touch = () => { lastSeen = Date.now(); };
@@ -47,6 +48,7 @@ export async function startSimulator(onBall = () => {}) {
         [b.seq, b.cycle, b]);
       last = b;
       onBall(b);
+     if ((!b.wide && b.legal % 6 === 0) || b.inningsOver) await scoreOver(b);
  // every 100 balls, delete old matches to save space
       if (b.seq % 100 === 0)
         await db.query("DELETE FROM balls WHERE match_id='demo' AND cycle < $1", [b.cycle - 	1]);                       // WebSocket will use this next
