@@ -1,4 +1,8 @@
 import { db } from './db.js';
+import { hasFans } from './hub.js';
+
+let lastSeen = Date.now();
+export const touch = () => { lastSeen = Date.now(); };
 
 const outcomes = [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 4, 4, 6, 'W', 'wide'];
 
@@ -36,13 +40,24 @@ export async function startSimulator(onBall = () => {}) {
   let last = res.rows[0]?.data;          // continue where we stopped
 
   async function tick() {
+      if (!hasFans() && Date.now() - lastSeen > 120000) return setTimeout(tick, 1000);
     try {
       const b = nextBall(last);
       await db.query("INSERT INTO balls (match_id, seq, cycle, data) VALUES ('demo',$1,$2,$3)",
         [b.seq, b.cycle, b]);
       last = b;
-      onBall(b);                         // WebSocket will use this next
-    } catch (e) { console.error(e.message); }
+      onBall(b);
+ // every 100 balls, delete old matches to save space
+      if (b.seq % 100 === 0)
+        await db.query("DELETE FROM balls WHERE match_id='demo' AND cycle < $1", [b.cycle - 	1]);                       // WebSocket will use this next
+        } catch (e) {
+      console.error(e.message);
+      // re-read the last saved ball, so seq never gets stuck
+      try {
+        const r = await db.query("SELECT data FROM balls WHERE match_id='demo' ORDER BY seq DESC LIMIT 1");
+        last = r.rows[0]?.data;
+      } catch {}
+    }
     setTimeout(tick, 2500);
   }
   tick();
