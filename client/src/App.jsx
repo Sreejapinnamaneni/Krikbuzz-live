@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Predict from './Predict.jsx';
 
 const WS = import.meta.env.DEV ? 'ws://localhost:4000'
   : location.origin.replace('http', 'ws');
@@ -41,6 +42,7 @@ export default function App() {
           {s.target && <p>Target: {s.target}</p>}
         </section>
       )}
+    <Predict ball={s} />
       <ul>
         {feed.map(b => (
           <li key={b.seq}>
