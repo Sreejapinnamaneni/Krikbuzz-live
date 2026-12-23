@@ -44,7 +44,7 @@ export default function App() {
       <ul>
         {feed.map(b => (
           <li key={b.seq}>
-            <strong>{b.over}.{b.ball}</strong> {b.bowler} to {b.batter}:{' '}
+            <strong>{b.over - 1}.{b.ball}</strong> {b.bowler} to {b.batter}:{' '}
             {b.wicket ? 'WICKET' : b.wide ? 'wd' : `${b.runs} run(s)`}
           </li>
         ))}
