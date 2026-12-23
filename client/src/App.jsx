@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Predict from './Predict.jsx';
+import Chat from './Chat.jsx';
 
 const WS = import.meta.env.DEV ? 'ws://localhost:4000'
   : location.origin.replace('http', 'ws');
@@ -43,6 +44,7 @@ export default function App() {
         </section>
       )}
     <Predict ball={s} />
+<Chat />
       <ul>
         {feed.map(b => (
           <li key={b.seq}>

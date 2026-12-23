@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { db } from './db.js';
 import { requireAuth } from './middleware.js';
 import { predict, leaderboard } from './predictions.js';
+import { chat } from './chat.js';
 
 export const matches = Router();
 
@@ -18,3 +19,4 @@ matches.get('/:id/balls', async (req, res) => {
 
 matches.post('/:id/predictions', requireAuth, predict);
 matches.get('/:id/leaderboard', leaderboard);
+matches.post('/:id/chat', requireAuth, chat);
