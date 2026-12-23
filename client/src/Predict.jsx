@@ -25,7 +25,7 @@ export default function Predict({ ball }) {
 
   useEffect(() => {
     call('/api/matches/demo/leaderboard').then(d => setBoard(d.leaderboard)).catch(() => {});
-  }, [ball?.over, ball?.innings]);
+  }, [ball?.overs, ball?.innings]);
 
   async function enter(path) {
     try {
