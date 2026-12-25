@@ -19,10 +19,12 @@ export async function loadCommentary() {
         }),
         signal: AbortSignal.timeout(8000)
       });
-      const text = (await r.json()).choices?.[0]?.message?.content || '';
+      const data = await r.json();
+      console.log('Groq', kind, r.status, data.error?.message || 'ok');
+      const text = data.choices?.[0]?.message?.content || '';
       const good = text.split('\n').map(s => s.trim()).filter(s => s.includes('{') && !/\d/.test(s));
       if (good.length) lines[kind] = good;
-    } catch {}   // keep the backup line
+        } catch (e) { console.log('Groq failed', e.message); }} catch {}   // keep the backup line
   }
 }
 
