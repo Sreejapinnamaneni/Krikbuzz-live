@@ -134,7 +134,7 @@ function Live({ feed, view }) {
 
   return <>
     {view === 'Match' ? <>
-      <Stage key={s.seq} kind={kind} text={result(s)} />
+      <Ground key={s.seq} kind={kind} ball={s} text={result(s)} />
       <p className="hint">Tap a player to see their innings.</p>
       <ul className="cards">{row('batter', s.batter)}{row('bowler', s.bowler)}
         <li className="umpire"><span className="avatar">U</span><b>Umpire</b><small>{SIGNAL[kind]}</small></li>
@@ -167,14 +167,27 @@ const SIGNAL = {
   six: 'Signals six: both arms up', wide: 'Signals wide: arms stretched', wicket: 'Signals out: finger raised'
 };
 
-// Plays public/clips/<kind>.mp4 if you have added it, otherwise a result banner
-function Stage({ kind, text }) {
-  const [missing, setMissing] = useState(false);
+// Small top view of the ground; the ball travels according to the result
+const END = { dot: [0, 0], run: [-55, -8], four: [-145, 10], six: [120, -125], wide: [34, 22], wicket: [0, 22] };
+
+function Ground({ kind, ball, text }) {
+  const [x, y] = END[kind];
+  const person = (cx, cy, name, colour) => <g>
+    <circle cx={cx} cy={cy - 6} r="5" fill={colour} />
+    <rect x={cx - 5} y={cy} width="10" height="13" rx="4" fill={colour} />
+    <text x={cx} y={cy + 25}>{name}</text>
+  </g>;
   return (
-    <div className={`stage ${kind}`}>
-      {!missing && <video src={`/clips/${kind}.mp4`} autoPlay muted playsInline onError={() => setMissing(true)} />}
-      <strong>{text}</strong>
-    </div>
+    <svg className="ground" viewBox="0 0 320 210" role="img" aria-label={`${ball.bowler} to ${ball.batter}, ${text}`}>
+      <ellipse cx="160" cy="105" rx="155" ry="102" fill="#2f7d4f" stroke="white" strokeWidth="2" />
+      <rect x="146" y="50" width="28" height="112" rx="3" fill="#d8bd86" />
+      {person(160, 52, ball.batter, '#12372b')}
+      {person(160, 148, ball.bowler, '#1c4e9e')}
+      {person(216, 92, 'Umpire', '#222')}
+      <circle className="moving" cx="160" cy="68" r="4" fill="#b3261e" stroke="white"
+        style={{ '--x': `${x}px`, '--y': `${y}px` }} />
+      <text className="result" x="14" y="22">{text}</text>
+    </svg>
   );
 }
 
