@@ -1,6 +1,7 @@
 import { db } from './db.js';
 import { hasFans } from './hub.js';
 import { scoreOver } from './predictions.js';
+import { loadCommentary, comment } from './commentary.js';
 
 let lastSeen = Date.now();
 export const touch = () => { lastSeen = Date.now(); };
@@ -44,6 +45,7 @@ export async function startSimulator(onBall = () => {}) {
       if (!hasFans() && Date.now() - lastSeen > 120000) return setTimeout(tick, 1000);
     try {
       const b = nextBall(last);
+      b.commentary = comment(b);
       await db.query("INSERT INTO balls (match_id, seq, cycle, data) VALUES ('demo',$1,$2,$3)",
         [b.seq, b.cycle, b]);
       last = b;
@@ -62,5 +64,6 @@ export async function startSimulator(onBall = () => {}) {
     }
     setTimeout(tick, 2500);
   }
+  loadCommentary();
   tick();
 }

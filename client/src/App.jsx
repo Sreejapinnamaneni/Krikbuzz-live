@@ -52,6 +52,7 @@ export default function App() {
           <li key={b.seq}>
             <strong>{b.over - 1}.{b.ball}</strong> {b.bowler} to {b.batter}:{' '}
             {b.wicket ? 'WICKET' : b.wide ? 'wd' : `${b.runs} run(s)`}
+	     <div>{b.commentary}</div>
           </li>
         ))}
       </ul>
