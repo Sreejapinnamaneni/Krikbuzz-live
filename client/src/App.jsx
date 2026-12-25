@@ -95,8 +95,9 @@ function Live({ feed, view }) {
   const [voice, setVoice] = useState(false);
 
   useEffect(() => {
-    if (!voice || !window.speechSynthesis) return;
-    speechSynthesis.cancel();
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();   // stop first, so turning voice off is instant
+    if (!voice) return;
     speechSynthesis.speak(new SpeechSynthesisUtterance(`${result(s)}. ${s.commentary}`));
   }, [s.seq, voice]);
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
@@ -146,7 +147,8 @@ function Live({ feed, view }) {
 
     <div className="row tools">
       <button onClick={() => setOpen(!open)} aria-expanded={open}>Commentary</button>
-      <button onClick={() => setVoice(!voice)} aria-pressed={voice}>{voice ? 'Voice on' : 'Voice off'}</button>
+      <button className="icon" onClick={() => setVoice(!voice)} aria-pressed={voice}
+        aria-label="Voice commentary" title={voice ? 'Turn voice off' : 'Turn voice on'}>{voice ? '🔊' : '🔇'}</button>
     </div>
     {(s.wicket || s.runs >= 4) && !open && <div className={`toast ${tone(s)}`} key={`t${s.seq}`} role="status">
       <b>{result(s)}</b> {s.batter} off {s.bowler}
