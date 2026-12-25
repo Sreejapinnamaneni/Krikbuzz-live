@@ -308,7 +308,16 @@ function Ask() {
     try { setAnswer((await api('/matches/demo/ask', { question: q })).answer); }
     catch (e) { setAnswer(e.message); }
   }
-
+    function listen() {
+    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Speech) return setAnswer('Voice input is not supported here. Please type.');
+    const mic = new Speech();
+    mic.lang = 'en-IN';
+    mic.onresult = e => ask(e.results[0][0].transcript);
+    mic.onerror = () => setAnswer('I could not hear you. Allow the microphone and try again.');
+    setAnswer('Listening…');
+    mic.start();
+  }
   return (
     <section className="panel">
       <h2>Ask the match</h2>
@@ -319,7 +328,13 @@ function Ask() {
       <form className="row" onSubmit={e => { e.preventDefault(); ask(question); }}>
         <input aria-label="Your question" placeholder="Or type your own" required
           value={question} onChange={e => setQuestion(e.target.value)} />
-        <button className="main">Ask</button>
+	                 <button type="button" className="mic" onClick={listen} aria-label="Ask by voice" title="Ask by voice">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="12" rx="3" />
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+          </svg>
+        </button>      
+<button className="main">Ask</button>
       </form>
       <p className="answer" role="status">{answer}</p>
     </section>

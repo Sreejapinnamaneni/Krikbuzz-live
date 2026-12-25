@@ -67,3 +67,4 @@ aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 92vw); o
 @keyframes travel { 0% { transform: translate(0, 80px); } 40% { transform: translate(0, 0); } 100% { transform: translate(var(--x), var(--y)); } }
 @media (prefers-reduced-motion: reduce) { .moving { animation: none; } }
 .tools .icon { flex: none; width: 44px; padding: 0; border-radius: 50%; font-size: 20px; }
+.row > .mic { flex: none; width: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
