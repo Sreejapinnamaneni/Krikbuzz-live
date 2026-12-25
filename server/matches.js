@@ -4,6 +4,8 @@ import { requireAuth } from './middleware.js';
 import { predict, leaderboard } from './predictions.js';
 import { chat } from './chat.js';
 import { ask } from './ask.js';
+import { requireAdmin } from './middleware.js';
+import { simulate } from './simulator.js';
 
 export const matches = Router();
 
@@ -22,3 +24,4 @@ matches.post('/:id/predictions', requireAuth, predict);
 matches.get('/:id/leaderboard', leaderboard);
 matches.post('/:id/chat', requireAuth, chat);
 matches.post('/:id/ask', ask);
+matches.post('/:id/simulate', requireAuth, requireAdmin, simulate);
