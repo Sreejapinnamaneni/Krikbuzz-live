@@ -7,6 +7,12 @@ const outcomes = [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 4, 4, 6, 'W', 'wide'];
 let lastSeen = Date.now();
 export const touch = () => { lastSeen = Date.now(); };
 
+const BAT = [
+  ['Arjun', 'Kiran', 'Rohan', 'Vikram', 'Sai', 'Nikhil', 'Aditya', 'Manoj', 'Harsha', 'Tarun', 'Ravi'],
+  ['Kabir', 'Imran', 'Dev', 'Yash', 'Farhan', 'Aman', 'Varun', 'Pranav', 'Sameer', 'Joel', 'Anil']
+];
+const BOWL = [['Naveen', 'Suresh', 'Ajay', 'Irfan', 'Deepak'], ['Rahul', 'Charan', 'Mohit', 'Akash', 'Vishal']];
+
 export function nextBall(p) {
   let s = p;
   if (!p || p.inningsOver) {
@@ -20,7 +26,7 @@ export function nextBall(p) {
   const runs = wide ? 1 : wicket ? 0 : o;
   const over = Math.floor(s.legal / 6) + 1;
   const b = { ...s, type: 'ball', seq: s.seq + 1, over, ball: (s.legal % 6) + 1,
-    batter: `Batter ${s.striker}`, bowler: `Bowler ${((over - 1) % 5) + 1}`,
+        batter: BAT[s.innings - 1][s.striker - 1], bowler: BOWL[s.innings - 1][(over - 1) % 5],
     runs, batterRuns: wide ? 0 : runs, wide, wicket,
     total: s.total + runs, legal: s.legal + (wide ? 0 : 1),
     wickets: s.wickets + (wicket ? 1 : 0) };
