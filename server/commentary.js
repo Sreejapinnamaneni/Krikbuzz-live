@@ -24,7 +24,8 @@ export async function loadCommentary() {
       const text = data.choices?.[0]?.message?.content || '';
       const good = text.split('\n').map(s => s.trim()).filter(s => s.includes('{') && !/\d/.test(s));
       if (good.length) lines[kind] = good;
-        } catch (e) { console.log('Groq failed', e.message); }} catch {}   // keep the backup line
+        } catch (e) { console.log('Groq failed', e.message); 
+   }
   }
 }
 
