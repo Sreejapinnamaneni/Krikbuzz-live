@@ -7,7 +7,7 @@ const outcomes = [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 4, 4, 6, 'W', 'wide'];
 let lastSeen = Date.now();
 export const touch = () => { lastSeen = Date.now(); };
 
-function nextBall(p) {
+export function nextBall(p) {
   let s = p;
   if (!p || p.inningsOver) {
     const innings = p?.innings === 1 ? 2 : 1;
