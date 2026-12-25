@@ -38,21 +38,6 @@ ol li { display: flex; justify-content: space-between; padding: 8px 0; border-bo
 table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 8px; }
 th, td { padding: 6px 16px; text-align: right; border-bottom: 1px solid #e1e9e5; }
 th:first-child, td:first-child { text-align: left; }
-.pitch { position: relative; height: 130px; overflow: hidden; background: linear-gradient(#2f8f5b 35%, #d9b779 35% 75%, #2f8f5b 75%); }
-.stumps { position: absolute; left: 30px; top: 40px; width: 18px; height: 40px; border-inline: 4px solid white; }
-.ball { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #b3261e; left: 60px; top: 66px; animation: run 2s ease-out both; }
-.pitch strong { position: absolute; right: 16px; top: 6px; color: white; font: 700 36px 'Barlow Condensed', sans-serif; animation: show .3s 1s both; }
-.is-four { --x: 100vw; --y: 40px; }
-.is-six { --x: 70vw; --y: -90px; }
-.is-run { --x: 180px; --y: 20px; }
-.is-dot { --x: 20px; --y: 0px; }
-.is-wide { --x: 40px; --y: 55px; }
-.is-wicket { --x: -28px; --y: -8px; }
-.is-wicket .stumps { animation: fall .4s 1s forwards; }
-@keyframes run { 0% { left: 90%; top: 40px; } 45% { left: 60px; top: 66px; } 100% { transform: translate(var(--x), var(--y)); } }
-@keyframes show { from { opacity: 0; } }
-@keyframes fall { to { transform: rotate(-35deg); } }
-@media (prefers-reduced-motion: reduce) { .pitch * { animation: none !important; } }
 .player { display: flex; justify-content: space-between; width: 100%; border: 0; border-bottom: 1px solid #e1e9e5; border-radius: 0; }
 .detail { padding: 8px 16px; background: #dde7e2; }
 .detail .dot { background: white; }
@@ -66,3 +51,17 @@ th:first-child, td:first-child { text-align: left; }
 aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 92vw); overflow-y: auto; background: white; box-shadow: -4px 0 16px #0004; z-index: 3; }
 .fab { position: fixed; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 50%; z-index: 2; }
 .window { position: fixed; right: 8px; bottom: 90px; width: min(380px, calc(100vw - 16px)); max-height: 70vh; overflow-y: auto; background: white; border: 1px solid #9db3a8; border-radius: 12px; box-shadow: 0 8px 24px #0004; z-index: 4; }
+.top button { min-height: 34px; padding: 4px 10px; }
+.stage { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, #12372b, #0e5c46); color: white; }
+.stage.four, .stage.six { background: linear-gradient(160deg, #7a5a00, #c79400); }
+.stage.wicket { background: linear-gradient(160deg, #5c0f0b, #b3261e); }
+.stage video { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.stage strong { position: relative; font: 700 48px 'Barlow Condensed', sans-serif; text-shadow: 0 2px 8px #000a; }
+.avatar { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #0e5c46; color: white; font-weight: 600; }
+.player { align-items: center; gap: 12px; padding: 12px 16px; }
+.who { flex: 1; text-align: left; }
+.who small { display: block; font-weight: 400; color: #52685e; }
+.cards { display: grid; gap: 10px; padding: 0 12px 12px; }
+.cards li { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px #0e5c4622; }
+.cards .umpire { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.umpire small { margin-left: auto; }

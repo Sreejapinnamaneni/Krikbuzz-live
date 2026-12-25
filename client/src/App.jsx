@@ -56,6 +56,7 @@ export default function App() {
         <div className="top">
           <h1>Krikbuzz Live</h1>
           <span role="status">{online ? '● Live' : 'Reconnecting…'}</span>
+          {signedIn && <button onClick={logout}>Log out</button>}
         </div>
         {!s ? <p>Getting the match. This can take a minute.</p> : <>
           <p className="score">{s.total}/{s.wickets} <small>{s.overs} of 5 overs</small></p>
@@ -81,7 +82,6 @@ export default function App() {
         <button className="link" onClick={() => setAsk(false)}>Close</button><Ask />
       </div>}
       <button className="fab main" onClick={() => setAsk(!askOpen)}>Ask</button>
-      {signedIn && <button className="link" onClick={logout}>Log out</button>}
     </main>
   );
 }
@@ -118,7 +118,9 @@ function Live({ feed, view }) {
     const d = stats(role, name);
     return <li key={name}>
       <button className="player" aria-expanded={active} onClick={() => setWho(active ? null : { role, name })}>
-        <span>{name}{name === s[role] ? ' •' : ''}</span><b>{d.line}</b>
+        <span className="avatar">{name[0]}</span>
+        <span className="who"><b>{name}</b><small>{role === 'batter' ? 'Batter' : 'Bowler'}{name === s[role] ? ', in play' : ''}</small></span>
+        <b>{d.line}</b>
       </button>
       {active && <div className="detail">
         {role === 'batter'
@@ -132,11 +134,11 @@ function Live({ feed, view }) {
 
   return <>
     {view === 'Match' ? <>
-      <div className={`pitch is-${kind}`} key={s.seq} role="img" aria-label={`${s.bowler} to ${s.batter}, ${result(s)}`}>
-        <span className="stumps" /><span className="ball" /><strong>{result(s)}</strong>
-      </div>
+      <Stage key={s.seq} kind={kind} text={result(s)} />
       <p className="hint">Tap a player to see their innings.</p>
-      <ul>{row('batter', s.batter)}{row('bowler', s.bowler)}</ul>
+      <ul className="cards">{row('batter', s.batter)}{row('bowler', s.bowler)}
+        <li className="umpire"><span className="avatar">U</span><b>Umpire</b><small>{SIGNAL[kind]}</small></li>
+      </ul>
     </> : <>
       <h2 className="hint">Batters</h2><ul>{bat.map(n => row('batter', n))}</ul>
       <h2 className="hint">Bowlers</h2><ul>{bowl.map(n => row('bowler', n))}</ul>
@@ -158,6 +160,22 @@ function Live({ feed, view }) {
         </li>)}</ul>
     </aside>}
   </>;
+}
+
+const SIGNAL = {
+  dot: 'No signal', run: 'No signal', four: 'Signals four: arm sweeping',
+  six: 'Signals six: both arms up', wide: 'Signals wide: arms stretched', wicket: 'Signals out: finger raised'
+};
+
+// Plays public/clips/<kind>.mp4 if you have added it, otherwise a result banner
+function Stage({ kind, text }) {
+  const [missing, setMissing] = useState(false);
+  return (
+    <div className={`stage ${kind}`}>
+      {!missing && <video src={`/clips/${kind}.mp4`} autoPlay muted playsInline onError={() => setMissing(true)} />}
+      <strong>{text}</strong>
+    </div>
+  );
 }
 
 function Login({ done }) {
