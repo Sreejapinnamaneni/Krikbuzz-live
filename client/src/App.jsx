@@ -197,6 +197,7 @@ function Login({ done }) {
   const [isNew, setNew] = useState(true);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
 
   async function submit(e) {
     e.preventDefault();
@@ -214,7 +215,10 @@ function Login({ done }) {
       <p>Create a free account to predict overs and chat.</p>
       {isNew && <label>Your name<input name="name" required /></label>}
       <label>Email<input name="email" type="email" required /></label>
-      <label>Password<input name="password" type="password" required /></label>
+            <label>Password<input name="password" type={show ? 'text' : 'password'} required /></label>
+      <button type="button" className="link" aria-pressed={show} onClick={() => setShow(!show)}>
+        {show ? 'Hide password' : 'Show password'}
+      </button>
       <button className="main" disabled={busy}>{busy ? 'Please wait…' : isNew ? 'Sign up' : 'Log in'}</button>
       <p role="alert">{error}</p>
       <button type="button" className="link" onClick={() => setNew(!isNew)}>
